@@ -147,6 +147,52 @@ p{margin:0 0 14px}
 .b-list li:last-child{margin-bottom:0}
 .b-list li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--accent);font-weight:700}
 
+/* ---------- today + modes ---------- */
+.pickrow{display:flex;flex-wrap:wrap;gap:8px}
+.pick{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fffdf8;color:var(--ink);font-family:inherit;font-size:14px;line-height:1.4;cursor:pointer;flex:1 1 auto}
+.pick.on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.pick.day{flex:0 0 auto;min-width:96px;text-align:center}
+.t-time{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fffdf8;font-family:inherit;font-size:14px;color:var(--ink);padding:0 10px;direction:ltr}
+.t-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.task.is-today{border-color:var(--accent)}
+.come{border-color:var(--accent);background:linear-gradient(180deg,#fffdf8,rgba(255,253,248,.72))}
+.sb-list a{cursor:pointer}
+
+/* ---------- entrance + real 3D ---------- */
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#app.in > main,#app.in > header{animation:screenIn .42s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){ #app.in > main,#app.in > header{animation:none} }
+
+.entrance{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px 22px;background:#12100e;color:var(--cream);text-align:center;opacity:1;transition:opacity .45s ease}
+.entrance::before{content:"";position:absolute;inset:0;background:url(data:image/webp;base64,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) center 78%/cover no-repeat;opacity:.42;filter:saturate(.85) brightness(.8)}
+.entrance > *{position:relative;z-index:1}
+.entrance.gone{opacity:0;pointer-events:none}
+.entrance .e-brand{font-size:12px;letter-spacing:.34em;direction:ltr;color:rgba(247,242,233,.75)}
+.entrance h2{font-size:clamp(24px,7vw,34px);line-height:1.3;margin:10px 0 6px;max-width:9em}
+.entrance p{font-size:14.5px;color:rgba(247,242,233,.72);max-width:22em;margin:0 0 6px}
+.entrance .e-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.entrance .sb-btn{background:var(--cream);color:#141110;border-color:var(--cream)}
+.entrance .sb-btn.ghost{background:transparent;color:var(--cream);border-color:rgba(247,242,233,.4)}
+.entrance .e-skip{position:absolute;top:14px;left:14px;background:transparent;border:1px solid rgba(247,242,233,.35);color:rgba(247,242,233,.85);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12.5px;cursor:pointer;min-height:40px}
+
+.stage3d{perspective:620px;height:230px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.stage3d.dragging{cursor:grabbing}
+.cube{position:relative;width:148px;height:148px;transform-style:preserve-3d;will-change:transform}
+.cube .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(247,242,233,.34);background:linear-gradient(150deg,#2b241f,#171310 70%);box-shadow:inset 0 0 0 1px rgba(247,242,233,.10),0 18px 40px -18px rgba(0,0,0,.9);color:var(--cream);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;backface-visibility:hidden}
+.cube .f1{transform:translateZ(74px)}
+.cube .f2{transform:rotateY(90deg) translateZ(74px)}
+.cube .f3{transform:rotateY(180deg) translateZ(74px)}
+.cube .f4{transform:rotateY(270deg) translateZ(74px)}
+.cube .f5{transform:rotateX(90deg) translateZ(74px);opacity:.5}
+.cube .f6{transform:rotateX(-90deg) translateZ(74px);opacity:.5}
+.entrance .stage3d{height:210px;margin:6px 0 2px}
+.cube-note{font-size:12px;color:rgba(247,242,233,.5);margin-top:2px}
+.sb-home-cube{background:radial-gradient(70% 70% at 50% 40%,#2a231e 0%,#17130f 65%,#0d0b09 100%);border-radius:18px;padding:6px 6px 10px;box-shadow:0 24px 60px -34px rgba(23,19,15,.7)}
+.sb-home-cube .cube-note{text-align:center;color:rgba(247,242,233,.55);font-size:12px;padding-bottom:4px}
+.pickrow{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.pickrow .pick{font-size:12.5px;padding:8px 12px;min-height:42px;white-space:nowrap;flex:0 0 auto}
+@media (max-width:420px){ .pickrow{gap:6px} }
+
 </style>
 </head>
 <body>
@@ -158,54 +204,35 @@ p{margin:0 0 14px}
 'use strict';
 
 var BRAND='NAWA';
-var KEY='nawa.o1';
+var KEY='nawa.o2';
 var WIP=3;
+var MODES={ '15':{ work:15, brk:3, label:'15 / 3' }, '25':{ work:25, brk:5, label:'25 / 5' }, '50':{ work:50, brk:10, label:'50 / 10' }, '90':{ work:90, brk:15, label:'90 / 15' } };
 
 var METHODS={
-  gtd:{
-    ar:'التقاط وتفريغ', en:'Getting Things Done',
-    src:'ديفيد ألن، 2001',
+  gtd:{ ar:'التقاط وتفريغ', en:'Getting Things Done', src:'ديفيد ألن، 2001',
     why:'المشكلة مش إنك مش منظّم. المشكلة إن حاجات كتير عايشة في دماغك وبتاخد مساحة طول اليوم. لما تكتبها كلها في مكان واحد، وتحدد لكل واحدة خطوة واحدة واضحة، الدماغ بيسيبها ويرتاح.',
-    steps:[
-      'اكتب كل حاجة في دماغك في قايمة واحدة، من غير ترتيب ومن غير حكم على أي حاجة.',
+    steps:['اكتب كل حاجة في دماغك في قايمة واحدة، من غير ترتيب ومن غير حكم على أي حاجة.',
       'لكل حاجة اكتب «الخطوة الجاية» بالفعل: مش «الشغل»، لأ «أبعت الإيميل لفلان».',
-      'أي حاجة بتاخد أقل من دقيقتين، اعملها على طول. دي قاعدة الدقيقتين من نفس الطريقة.'
-    ],
-    tab:'#/tasks'
-  },
-  kanban:{
-    ar:'كانبان شخصي', en:'Personal Kanban',
-    src:'جيم بنسون وتونيان دي ماريا باري، 2011 — وقاعدتها التانية: حدد كام حاجة شغال عليها في نفس الوقت',
+      'أي حاجة بتاخد أقل من دقيقتين، اعملها على طول. دي قاعدة الدقيقتين من نفس الطريقة.'],
+    tab:'#/tasks' },
+  kanban:{ ar:'كانبان شخصي', en:'Personal Kanban', src:'جيم بنسون وتونيان دي ماريا باري، 2011 — وقاعدتها التانية: حدد كام حاجة شغال عليها في نفس الوقت',
     why:'لما بتفتح ثمان حاجات في نفس الوقت، كل واحدة بتاخد جزء من انتباهك، ومفيش واحدة بتخلص. كانبان بيقول اعرض الشغل قدامك، وحدد كام حاجة مسموح تكون شغال عليها في نفس الوقت.',
-    steps:[
-      'حط كل المهام في «مستنية» — كلها، حتى اللي مش هتعملها النهارده.',
-      'مسموح 3 مهام بس في «شغال عليها». مش هتفتح رابعة لحد ما واحدة تخلص.',
-      'اللي خلص بيروح «خلصت»، واللي وقفت عنده يرجع «مستنية» بدل ما يفضل معلّق في النص.'
-    ],
-    tab:'#/tasks'
-  },
-  eisenhower:{
-    ar:'مصفوفة أيزنهاور', en:'Eisenhower Matrix',
-    src:'نُسبت لدوايت أيزنهاور، وانتشرت عبر ستيفن كوفي في «العادات السبع»، 1989',
+    steps:['حط كل المهام في «المهام» — كلها، حتى اللي مش هتعملها النهارده.',
+      'اختار 3 مهام بس للنهارده. مش هتضيف رابعة غير لما واحدة تخلص أو تشيلها.',
+      'اللي خلص بيتعلّم خلص، واللي وقفت عنده يرجع للمهام بدل ما يفضل معلّق في النص.'],
+    tab:'#/today' },
+  eisenhower:{ ar:'مصفوفة أيزنهاور', en:'Eisenhower Matrix', src:'نُسبت لدوايت أيزنهاور، وانتشرت عبر ستيفن كوفي في «العادات السبع»، 1989',
     why:'الإلحاح مش دليل على الأهمية. المصفوفة بتفصل الاتنين، واللي مهم ومش مستعجل هو اللي بيتبني عليه أي حاجة — وهو دايمًا أول اللي بيتأجل.',
-    steps:[
-      'حدد لكل مهمة مربعها: مهم ومستعجل، مهم ومش مستعجل، مستعجل ومش مهم، ولا الاتنين.',
+    steps:['حدد لكل مهمة مربعها: مهم ومستعجل، مهم ومش مستعجل، مستعجل ومش مهم، ولا الاتنين.',
       'ابدأ بالمهم ومش المستعجل (خطة، تعلّم، صحة) قبل أي حاجة مستعجلة. دي اللي بتفرق بعد شهر.',
-      '«مستعجل ومش مهم» اعمله في وقت واحد محدد في اليوم، أو قول لأ. وابدأ يومك بأصعب مهمة مهمة — دي فكرة «اكل الضفدع» من برايان تريسي.'
-    ],
-    tab:'#/tasks'
-  },
-  ifthen:{
-    ar:'خطة «لو… يبقى»', en:'Implementation Intentions',
-    src:'بيتر جولڤيتزر، 1999 — ومعاها تقنية بومودورو لفرانشيسكو تشيريللو، أواخر التمانينات',
-    why:'التأجيل مش كسل. هو غياب لحظة قرار. «لو حصل كذا، هعمل كذا» بتحدد القرار قبل ما اللحظة تيجي، فمش بتحتاج إرادة وقتها. وبومودورو بيقسّم الشغل لـ25 دقيقة لأن البدء هو أصعب جزء.',
-    steps:[
-      'اكتب جملة واحدة: «لو الساعة 7، هفتح الملف وأكتب أول سطر.» حدث محدد + فعل محدد.',
-      'شغّل 25 دقيقة شغل و5 دقايق راحة. بعد 4 دورات خد راحة أطول.',
-      'لو الفرصة رجعت تاني، استخدم نفس الجملة من غير ما تفكر — القرار اتاخد خلاص.'
-    ],
-    tab:'#/focus'
-  }
+      '«مستعجل ومش مهم» اعمله في وقت واحد محدد في اليوم، أو قول لأ. وابدأ يومك بأصعب مهمة مهمة — دي فكرة «اكل الضفدع» من برايان تريسي.'],
+    tab:'#/tasks' },
+  ifthen:{ ar:'خطة «لو… يبقى»', en:'Implementation Intentions', src:'بيتر جولفيتزر، 1999 — ومعاها تقنية بومودورو لفرانشيسكو تشيريللو، أواخر التمانينات',
+    why:'التأجيل مش كسل. هو غياب لحظة قرار. «لو حصل كذا، هعمل كذا» بتحدد القرار قبل ما اللحظة تيجي، فمش بتحتاج إرادة وقتها. وبومودورو بيقسّم الشغل لدورات قصيرة فيها راحة، لأن البدء هو أصعب جزء.',
+    steps:['اكتب جملة واحدة: «لو الساعة 7، هفتح الملف وأكتب أول سطر.» حدث محدد + فعل محدد.',
+      'اختار طول الدورة اللي يناسبك: 25 دقيقة شغل و5 راحة، أو 50 و10.',
+      'لو الفرصة رجعت تاني، استخدم نفس الجملة من غير ما تفكر — القرار اتاخد خلاص.'],
+    tab:'#/focus' }
 };
 
 var QS=[
@@ -214,17 +241,16 @@ var QS=[
   ['مش عارف إيه المهم فعلًا','eisenhower'],
   ['بأجّل لحد آخر لحظة','ifthen']
 ];
-
 var QUAD=[['m1','مهم ومستعجل'],['m2','مهم ومش مستعجل'],['m3','مستعجل ومش مهم'],['m4','لا الاتنين']];
 
 var app=document.getElementById('app');
 var toastEl=document.getElementById('toast');
 var tTimer=null;
-function toast(m){ if(!toastEl)return; toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(tTimer); tTimer=setTimeout(function(){toastEl.classList.remove('on')},2400); }
+function toast(m){ if(!toastEl)return; toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(tTimer); tTimer=setTimeout(function(){toastEl.classList.remove('on')},2600); }
 
 /* ---------- storage ---------- */
 var canStore=true, mem=null;
-function def(){ return {v:1,seen:false,method:'',tasks:[],review:{win:'',stop:'',next:''},sessions:0}; }
+function def(){ return {v:2,seen:false,tasks:[],review:{win:'',stop:'',next:''},sessions:0,mode:'25',custom:40,current:'',lastSeen:0,filter:'all'}; }
 function load(){
   var raw=null;
   try{ raw=localStorage.getItem(KEY); }catch(e){ canStore=false; }
@@ -232,28 +258,38 @@ function load(){
   if(!raw) return def();
   try{
     var o=JSON.parse(raw)||{}, d=def();
-    d.seen=!!o.seen; d.method=o.method||''; d.review=o.review||d.review;
-    d.sessions=o.sessions||0;
-    if(Array.isArray(o.tasks)) d.tasks=o.tasks.map(function(t){return {id:t.id||('t'+Math.random().toString(36).slice(2,8)),text:t.text||'',quad:t.quad||'m2',next:t.next||'',status:t.status||'wait',done:!!t.done};});
+    d.seen=!!o.seen; d.review=o.review||d.review; d.sessions=o.sessions||0;
+    d.mode=(MODES[o.mode]||o.mode==='custom')?o.mode:'25'; d.custom=o.custom||40; d.current=o.current||''; d.lastSeen=o.lastSeen||0; d.filter=o.filter||'all';
+    if(Array.isArray(o.tasks)) d.tasks=o.tasks.map(function(t){
+      return {id:t.id||('t'+Math.random().toString(36).slice(2,8)),text:t.text||'',quad:t.quad||'m2',next:t.next||'',done:!!t.done,today:!!t.today,time:t.time||''};
+    });
     return d;
   }catch(e){ return def(); }
 }
 var S=load();
-function save(){ if(canStore){ try{ localStorage.setItem(KEY,JSON.stringify(S)); return; }catch(e){ canStore=false; } } mem=S; }
+function save(){ S.lastSeen=Date.now(); if(canStore){ try{ localStorage.setItem(KEY,JSON.stringify(S)); return; }catch(e){ canStore=false; } } mem=S; }
 
-function ar(v){ return String(v); }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function open(){ return S.tasks.filter(function(t){return !t.done}); }
-function wip(){ return S.tasks.filter(function(t){return !t.done && t.status==='doing'}); }
+function openTasks(){ return S.tasks.filter(function(t){return !t.done}); }
+function todayList(){ return S.tasks.filter(function(t){return !t.done && t.today}); }
 function doneCount(){ return S.tasks.filter(function(t){return t.done}).length; }
+function daysAway(){
+  if(!S.lastSeen) return 0;
+  var h=(Date.now()-S.lastSeen)/3600000;
+  return h>=24 ? Math.floor(h/24) : 0;
+}
+function todayLabel(){
+  try{ return new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}); }catch(e){ return ''; }
+}
 
 /* ---------- shell ---------- */
 function head(){
+  var n=todayList().length;
   return '<header class="topbar bar"><div class="brand"><b>'+BRAND+'</b><span>تنظيم</span></div>'+
-    '<div class="step-pill">'+ar(open().length)+' مهمة مفتوحة</div></header>';
+    '<div class="step-pill">'+(n?n+' في النهارده':'النهارده فاضي')+'</div></header>';
 }
 function tabs(route){
-  var items=[['#/methods','الطرق','◎'],['#/tasks','المهام','▤'],['#/focus','التركيز','◍'],['#/review','المراجعة','◔']];
+  var items=[['#/today','النهارده','◍'],['#/tasks','المهام','▤'],['#/focus','التركيز','◔'],['#/review','المراجعة','◫'],['#/methods','الطرق','◎']];
   var out='<nav class="sb-tabs" aria-label="أقسام الموقع">';
   items.forEach(function(it){
     var cur = route.indexOf(it[0])===0 ? ' aria-current="page"' : '';
@@ -264,15 +300,14 @@ function tabs(route){
 function foot(){
   return '<footer style="margin-top:26px;padding-bottom:8px"><hr class="rule">'+
     '<p class="tiny">نسخة أولى شغالة، لسه بتتطور. كل اللي بتكتبه بيتسجل في المتصفح ده بس، على الجهاز ده. مفيش حساب ومفيش سيرفر.</p>'+
-    '<p class="tiny">الطرق المذكورة هنا لأصحابها: ديفيد ألن، جيم بنسون، ديفيد أندرسون، ستيفن كوفي، برايان تريسي، بيتر جولڤيتزر، فرانشيسكو تشيريللو. NAWA مش بتدّعي إنها من عندها.</p></footer>';
+    '<p class="tiny">الطرق المذكورة هنا لأصحابها: ديفيد ألن، جيم بنسون، ديفيد أندرسون، ستيفن كوفي، برايان تريسي، بيتر جولفيتزر، فرانشيسكو تشيريللو. '+BRAND+' مش بتدّعي إنها من عندها.</p></footer>';
 }
 
 /* ---------- home ---------- */
 function home(){
-  var cards=QS.map(function(q,i){
+  var cards=QS.map(function(q){
     var m=METHODS[q[1]];
-    return '<a class="pick" href="#/method/'+q[1]+'"><span class="pick-t">'+q[0]+'</span>'+
-      '<span class="pick-m">الطريقة: '+m.ar+'</span></a>';
+    return '<a class="pick" href="#/method/'+q[1]+'"><span class="pick-t">'+q[0]+'</span><span class="pick-m">الطريقة: '+m.ar+'</span></a>';
   }).join('');
   return head()+'<main class="wrap" id="main" tabindex="-1">'+
     '<p class="eyebrow">ORGANIZE</p>'+
@@ -280,13 +315,11 @@ function home(){
     '<p class="lead">الموقع ده مش بيدّي خطة جاهزة. بيسأل سؤال واحد، وبعدها يختار معاك طريقة تنظيم حقيقية ليها صاحب وسنة، ويقولك ليه هي مناسبة لحالتك.</p>'+
     '<div class="sb-card benefit"><h2>هتطلع بإيه من هنا</h2><ul class="b-list">'+
       '<li>قايمة واحدة فيها كل اللي في دماغك، بدل ما تفضل شايلها في راسك.</li>'+
-      '<li>٣ مهام بس شغال عليها في نفس الوقت، ولكل واحدة خطوة جاية مكتوبة بفعل تقدر تبدأه.</li>'+
-      '<li>٢٥ دقيقة تركيز جاهزة تبدأ بيها، ومراجعة من ٣ أسئلة تعرف بيها إيه اللي وقفك.</li>'+
+      '<li>3 مهام بس في يومك، ولكل واحدة وقتها وخطوة جاية مكتوبة بفعل تقدر تبدأه.</li>'+
+      '<li>دورة تركيز جاهزة (25 أو 50 دقيقة) تبدأ بيها من المهمة اللي قدامك، ومراجعة تعرف بيها إيه اللي وقفك.</li>'+
     '</ul></div>'+
-
+    '<div class="sb-home-cube" style="margin:18px 0 6px">'+cubeMarkup('home')+'<div class="cube-note">اسحب المكعب، واضغط على أي وش يوديك للمكان</div></div>'+
     '<div class="picks">'+cards+'</div>'+
-    (S.seen?'':'<div class="sb-card sb-welcome"><h2>قبل ما تبدأ</h2><p class="muted">اختار الحالة اللي أقرب لك. هتوصلك لطريقة واحدة، مش لعشرة، وهتلاقي مصدرها مكتوب. أي حاجة تكتبها بتفضل على جهازك.</p><button class="sb-btn" data-act="seen">فهمت، يلا</button></div>')+
-
     '<div class="sb-note">مفيش ذكاء اصطناعي هنا. مفيش تحليل لبياناتك. الطرق مش من عندنا، ومصادرها مكتوبة في صفحة كل واحدة.</div>'+
     foot()+'</main>'+tabs('#/');
 }
@@ -298,82 +331,134 @@ function methods(){
     return '<li><a href="#/method/'+k+'"><span><b>'+m.ar+'</b><br><span class="tiny">'+m.en+' · '+esc(m.src)+'</span></span><span class="k">›</span></a></li>';
   }).join('');
   return head()+'<main class="wrap" id="main" tabindex="-1">'+
-    '<p class="eyebrow">METHODS</p>'+
-    '<h1>أربع طرق، ومصادرها</h1>'+
+    '<p class="eyebrow">METHODS</p><h1>أربع طرق، ومصادرها</h1>'+
     '<p class="lead">كل طريقة هنا اتعملت قبلنا بسنين، وليها صاحب معروف. إحنا مش بنخترع تنظيم، إحنا بنختار الطريقة اللي تناسب حالتك ونقولك مصدرها.</p>'+
-    '<div class="sb-card"><ul class="sb-list">'+rows+'</ul></div>'+
-    foot()+'</main>'+tabs('#/methods');
+    '<div class="sb-card"><ul class="sb-list">'+rows+'</ul></div>'+foot()+'</main>'+tabs('#/methods');
 }
-
 function method(key){
   var m=METHODS[key]||METHODS.gtd;
-  var steps=m.steps.map(function(s,i){ return '<li><b>'+ar(i+1)+'.</b> '+s+'</li>'; }).join('');
+  var steps=m.steps.map(function(s,i){ return '<li><b>'+(i+1)+'.</b> '+s+'</li>'; }).join('');
   return head()+'<main class="wrap" id="main" tabindex="-1">'+
-    '<p class="eyebrow">METHOD</p>'+
-    '<h1>'+m.ar+'</h1>'+
+    '<p class="eyebrow">METHOD</p><h1>'+m.ar+'</h1>'+
     '<p class="m-lead"><span class="m-en">'+m.en+'</span><br>'+esc(m.src)+'</p>'+
     '<div class="sb-card"><h2>ليه دي</h2><p>'+m.why+'</p></div>'+
     '<div class="sb-card"><h2>خطتك في 3 خطوات</h2><ol class="m-steps">'+steps+'</ol>'+
-      '<a class="sb-btn" href="'+m.tab+'">افتح '+ (m.tab==='#/focus'?'المؤقت':'المهام') +'</a></div>'+
-    '<div class="sb-row"><a class="sb-btn ghost" href="#/methods">كل الطرق</a><a class="sb-btn ghost" href="#/tasks">المهام</a></div>'+
+      '<a class="sb-btn" href="'+m.tab+'">افتح '+(m.tab==='#/focus'?'التركيز':(m.tab==='#/today'?'النهارده':'المهام'))+'</a></div>'+
+    '<div class="sb-row"><a class="sb-btn ghost" href="#/methods">كل الطرق</a><a class="sb-btn ghost" href="#/today">النهارده</a></div>'+
     foot()+'</main>'+tabs('#/methods');
 }
 
-/* ---------- tasks ---------- */
+/* ---------- today ---------- */
+function comebackCard(){
+  var d=daysAway();
+  if(!d || todayList().length) return '';
+  return '<div class="sb-card come"><h2>بقالك '+d+' يوم من غير ما تفتح</h2>'+
+    '<p class="muted">مفيش حاجة ضاعت. المهام لسه موجودة، والمراجعة لسه فيها كلامك. مش لازم تبدأ من الأول، ومش لازم تعوّض.</p>'+
+    '<button class="sb-btn" data-act="resume">ابدأ بمهمة واحدة</button></div>';
+}
+function todaySlot(t,i){
+  return '<li class="task is-doing" data-id="'+t.id+'">'+
+    '<div class="t-top"><button class="t-check" data-act="done" data-id="'+t.id+'" aria-pressed="false" aria-label="خلصت المهمة"> </button>'+
+    '<span class="t-text">'+esc(t.text)+'</span></div>'+
+    '<div class="t-meta"><label class="sr-only" for="tm-'+t.id+'">وقت المهمة</label>'+
+    '<input class="t-time" type="time" id="tm-'+t.id+'" data-act="time" data-id="'+t.id+'" value="'+esc(t.time)+'">'+
+    '<button class="t-btn" data-act="run" data-id="'+t.id+'">شغّل المؤقت</button>'+
+    '<button class="t-del" data-act="untoday" data-id="'+t.id+'" aria-label="شيلها من النهارده">−</button></div>'+
+    '</li>';
+}
+function today(){
+  var list=todayList();
+  var pool=openTasks().filter(function(t){return !t.today});
+  var inner=''+
+    '<p class="eyebrow">TODAY</p><h1>النهارده</h1>'+
+    '<p class="tiny">'+esc(todayLabel())+' · الحد 3 مهام، وهو نفسه حد كانبان للشغل المتوازي.</p>'+
+    comebackCard()+
+    '<div class="sb-row" style="margin-top:6px"><span class="sb-done">'+list.length+' من 3</span>'+
+      '<span class="tiny">'+doneCount()+' خلصت قبل كده</span></div>'+
+    '<ul class="tasks">'+(list.length?list.map(todaySlot).join(''):'<li class="task-empty">مفيش حاجة في النهارده. اختار من المهام تحت.</li>')+'</ul>'+
+    (list.length<WIP
+      ? '<div class="sb-card" style="margin-top:16px"><h2>ضيف للنهارده</h2>'+
+        (pool.length
+          ? '<ul class="sb-list">'+pool.map(function(t){
+              return '<li><a href="#" data-act="today" data-id="'+t.id+'"><span>'+esc(t.text)+'</span><span class="k">+ النهارده</span></a></li>';
+            }).join('')+'</ul>'
+          : '<p class="muted">مفيش مهام مفتوحة. اكتب واحدة في «المهام» الأول.</p><a class="sb-btn ghost" href="#/tasks">افتح المهام</a>')+
+        '</div>'
+      : '<p class="sb-note">وصلت الحد: 3 مهام في النهارده. خلّص واحدة أو شيلها عشان تضيف غيرها.</p>')+
+    foot();
+  return head()+'<main class="wrap" id="main" tabindex="-1">'+inner+'</main>'+tabs('#/today');
+}
+
+/* ---------- board ---------- */
 function taskRow(t){
-  var quads=QUAD.map(function(q){
-    return '<option value="'+q[0]+'"'+(t.quad===q[0]?' selected':'')+'>'+q[1]+'</option>';
-  }).join('');
-  var doing=t.status==='doing';
-  var full=wip().length>=WIP;
-  return '<li class="task'+(t.done?' is-done':'')+(doing?' is-doing':'')+'" data-id="'+t.id+'">'+
-    '<div class="t-top"><button class="t-check" data-act="done" data-id="'+t.id+'" aria-pressed="'+(t.done?'true':'false')+'" aria-label="'+(t.done?'إرجاع المهمة':'خلصت المهمة')+'">'+(t.done?'✓':'')+'</button>'+
+  var quads=QUAD.map(function(q){ return '<option value="'+q[0]+'"'+(t.quad===q[0]?' selected':'')+'>'+q[1]+'</option>'; }).join('');
+  return '<li class="task'+(t.done?' is-done':'')+(t.today?' is-today':'')+'" data-id="'+t.id+'">'+
+    '<div class="t-top"><button class="t-check" data-act="done" data-id="'+t.id+'" aria-pressed="'+(t.done?'true':'false')+'" aria-label="'+(t.done?'إرجاع المهمة':'خلصت المهمة')+'">'+(t.done?'✓':' ')+'</button>'+
     '<span class="t-text">'+esc(t.text)+'</span></div>'+
     '<div class="t-meta"><label class="sr-only" for="q-'+t.id+'">مربع المهمة</label>'+
     '<select class="t-quad" id="q-'+t.id+'" data-act="quad" data-id="'+t.id+'">'+quads+'</select>'+
-    (t.done?'':'<button class="t-btn" data-act="status" data-id="'+t.id+'" '+(doing?'':(full?'disabled title="وصلت الحد"':''))+'>'+(doing?'وقّف':'ابدأ')+'</button>')+
+    (t.done?'':'<button class="t-btn'+(t.today?' ghost':'')+'" data-act="'+(t.today?'untoday':'today')+'" data-id="'+t.id+'">'+(t.today?'في النهارده ✓':'للنهارده')+'</button>')+
     '<button class="t-del" data-act="del" data-id="'+t.id+'" aria-label="امسح المهمة">×</button></div>'+
     '<label class="sr-only" for="n-'+t.id+'">الخطوة الجاية</label>'+
     '<input class="t-next" id="n-'+t.id+'" data-act="next" data-id="'+t.id+'" value="'+esc(t.next)+'" placeholder="الخطوة الجاية: إيه أول فعل ملموس؟">'+
     '</li>';
 }
 function tasks(){
-  var list=open(), done=S.tasks.filter(function(t){return t.done});
+  var list=openTasks().filter(function(t){return S.filter==='all'||t.quad===S.filter});
+  var done=S.tasks.filter(function(t){return t.done});
   return head()+'<main class="wrap" id="main" tabindex="-1">'+
-    '<p class="eyebrow">TASKS</p>'+
-    '<h1>المهام</h1>'+
-    '<p class="lead">اكتب كل حاجة. مسموح 3 مهام شغال عليها في نفس الوقت — الحد ده من كانبان، ومقصود.</p>'+
+    '<p class="eyebrow">TASKS</p><h1>المهام</h1>'+
+    '<p class="lead">اكتب كل حاجة. اللي بتختاره للنهارده 3 بالكتير — الحد ده من كانبان، ومقصود.</p>'+
     '<div class="sb-card"><label class="sb-lab" for="cap">أضف مهمة</label>'+
       '<input class="sb-in" id="cap" placeholder="اكتبها زي ما هي في دماغك">'+
       '<div class="sb-row" style="margin-top:10px"><span class="tiny">لو بتاخد دقيقتين، اعملها دلوقتي بدل ما تكتبها.</span>'+
       '<button class="sb-btn" data-act="add">ضيف</button></div></div>'+
-    '<div class="sb-row"><span class="sb-done">شغال عليها '+ar(wip().length)+' من '+ar(WIP)+'</span>'+
-      '<span class="tiny">'+ar(list.length)+' مفتوحة · '+ar(done.length)+' خلصت</span></div>'+
+    '<div class="pickrow" style="margin:0 0 6px">'+
+      [['all','الكل']].concat(QUAD.map(function(q){return [q[0],q[1]]})).map(function(f){
+        var on=S.filter===f[0];
+        return '<button type="button" class="pick day'+(on?' on':'')+'" data-act="filter" data-v="'+f[0]+'" aria-pressed="'+(on?'true':'false')+'">'+f[1]+'</button>';
+      }).join('')+
+    '</div>'+
+    '<div class="sb-row"><span class="tiny">'+list.length+' مفتوحة · '+done.length+' خلصت</span>'+
+      '<span style="display:flex;gap:8px"><a class="sb-btn ghost" href="#/today">النهارده</a>'+(done.length?'<button class="sb-btn ghost" data-act="cleardone">امسح اللي خلص</button>':'')+'</span></div>'+
     '<ul class="tasks">'+(list.length?list.map(taskRow).join(''):'<li class="task-empty">مفيش مهام. ابدأ بحاجة واحدة صغيرة.</li>')+'</ul>'+
     (done.length?'<h2 style="margin-top:22px">خلصت</h2><ul class="tasks done">'+done.map(taskRow).join('')+'</ul>':'')+
     foot()+'</main>'+tabs('#/tasks');
 }
 
 /* ---------- focus ---------- */
-var timer={left:25*60,running:false,id:null,long:false};
+var timer={left:25*60,running:false,id:null,phase:'work'};
+function modeWork(){ return S.mode==='custom' ? Math.max(5,Math.min(120,S.custom||40)) : MODES[S.mode].work; }
+function modeBrk(){ return S.mode==='custom' ? Math.max(3,Math.round(modeWork()/5)) : MODES[S.mode].brk; }
+function workSecs(){ return modeWork()*60; }
+function brkSecs(){ return modeBrk()*60; }
 function clock(){
   var m=Math.floor(timer.left/60), s=timer.left%60;
-  return ar((m<10?'0':'')+m)+':'+ar((s<10?'0':'')+s);
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
 }
 function focus(){
-  var doing=wip();
-  var opts=doing.map(function(t){ return '<option value="'+t.id+'">'+esc(t.text)+'</option>'; }).join('');
+  var list=todayList();
+  var opts=list.map(function(t){ return '<option value="'+t.id+'"'+(S.current===t.id?' selected':'')+'>'+esc(t.text)+'</option>'; }).join('');
+  var modeBtns=Object.keys(MODES).map(function(k){
+    var on=S.mode===k;
+    return '<button type="button" class="pick day'+(on?' on':'')+'" data-act="mode" data-v="'+k+'" aria-pressed="'+(on?'true':'false')+'">'+MODES[k].label+'</button>';
+  }).join('')+
+    '<button type="button" class="pick day'+(S.mode==='custom'?' on':'')+'" data-act="mode" data-v="custom" aria-pressed="'+(S.mode==='custom')+'">من عندك</button>';
   return head()+'<main class="wrap" id="main" tabindex="-1">'+
-    '<p class="eyebrow">FOCUS</p>'+
-    '<h1>25 دقيقة</h1>'+
-    '<p class="lead">تقنية بومودورو: 25 دقيقة شغل، 5 دقايق راحة، وبعد 4 دورات راحة أطول. البدء هو أصعب جزء، والمؤقت بيقسّمه لك.</p>'+
+    '<p class="eyebrow">FOCUS</p><h1>دورة تركيز</h1>'+
+    '<p class="lead">تقنية بومودورو: دورة شغل وراحة بعدها. اختار الطول اللي يناسبك — 25/5 أو 50/10، و٥٠/١٠ هي دورتين ٢٥ ورا بعض وبعدهم راحة ١٠.</p>'+
+    '<div class="sb-card"><div class="tiny" style="margin-bottom:8px">طول الدورة</div><div class="pickrow">'+modeBtns+'</div>'+
+      (S.mode==='custom'?'<div class="sb-row" style="margin-top:10px"><label class="sb-lab" for="cm" style="margin:0">دقايق الشغل (5 إلى 120)</label>'+
+        '<input class="t-time" id="cm" type="number" min="5" max="120" value="'+modeWork()+'" data-act="custom" style="width:92px"></div>'+
+        '<p class="sb-hint">الراحة بتبقى خُمس المدة، بحد أدنى 3 دقايق.</p>':'')+
+      '</div>'+
     '<div class="sb-card timer-card"><div class="timer" id="clock" role="timer" aria-live="off">'+clock()+'</div>'+
-      '<p class="tiny" id="tstate">'+(timer.running?'شغال':'واقف')+' · '+ar(S.sessions)+' دورة خلصت</p>'+
+      '<p class="tiny" id="tstate">'+(timer.phase==='work'?'شغل':'راحة')+' · '+(timer.running?'شغال':'واقف')+' · '+S.sessions+' دورة خلصت</p>'+
       '<div class="sb-row" style="margin-top:12px"><button class="sb-btn" data-act="toggle">'+(timer.running?'وقّف':'ابدأ')+'</button>'+
       '<button class="sb-btn ghost" data-act="reset-timer">من الأول</button></div></div>'+
     '<div class="sb-card"><label class="sb-lab" for="pick">بتشتغل على إيه؟</label>'+
-      (doing.length?'<select class="sb-in" id="pick">'+opts+'</select><p class="sb-hint">المهام اللي في «شغال عليها» بس بتظهر هنا. الحد 3.</p>'
-        :'<p class="muted">مفيش مهمة شغال عليها. افتح «المهام» واضغط «ابدأ» على واحدة.</p><a class="sb-btn ghost" href="#/tasks">افتح المهام</a>')+
+      (list.length?'<select class="sb-in" id="pick" data-act="pick">'+opts+'</select><p class="sb-hint">المهام اللي في «النهارده» بس بتظهر هنا. الحد 3.</p>'
+        :'<p class="muted">مفيش مهمة في النهارده. اختار واحدة من صفحة النهارده.</p><a class="sb-btn ghost" href="#/today">افتح النهارده</a>')+
       '</div>'+
     '<div class="sb-note">المؤقت بيكمل لما تتنقل بين الصفحات، بس لو قفلت المتصفح بيرجع من الأول.</div>'+
     foot()+'</main>'+tabs('#/focus');
@@ -381,22 +466,89 @@ function focus(){
 
 /* ---------- review ---------- */
 function review(){
-  var total=S.tasks.length, dn=doneCount(), op=total-dn;
+  var total=S.tasks.length, dn=doneCount(), op=total-dn, d=daysAway();
   return head()+'<main class="wrap" id="main" tabindex="-1">'+
-    '<p class="eyebrow">REVIEW</p>'+
-    '<h1>المراجعة</h1>'+
+    '<p class="eyebrow">REVIEW</p><h1>المراجعة</h1>'+
     '<p class="lead">المراجعة الأسبوعية جزء أساسي من طريقة ديفيد ألن: من غيرها القوايم بتبقى أرشيف مش خطة.</p>'+
     '<div class="sb-stats">'+
-      '<div class="sb-stat"><b>'+ar(op)+'</b><span>مفتوحة</span></div>'+
-      '<div class="sb-stat"><b>'+ar(wip().length)+'</b><span>شغال عليها</span></div>'+
-      '<div class="sb-stat"><b>'+ar(dn)+'</b><span>خلصت</span></div>'+
+      '<div class="sb-stat"><b>'+op+'</b><span>مفتوحة</span></div>'+
+      '<div class="sb-stat"><b>'+todayList().length+'</b><span>في النهارده</span></div>'+
+      '<div class="sb-stat"><b>'+dn+'</b><span>خلصت</span></div>'+
     '</div>'+
+    '<div class="sb-card"><h2>اللي فات</h2>'+
+      '<p class="muted">'+(d?'آخر مرة فتحت الموقع كانت قبل '+d+' يوم.':'آخر مرة فتحت الموقع كانت النهارده أو إمبارح.')+'</p>'+
+      '<p class="tiny">مفيش عدّاد أيام ولا سلسلة بتتكسر. اللي فات مش محسوب عليك، والمهام لسه في مكانها.</p>'+
+      (todayList().length?'<a class="sb-btn ghost" href="#/today">افتح النهارده</a>':'<button class="sb-btn" data-act="resume">ابدأ بمهمة واحدة</button>')+
+      '</div>'+
     '<div class="sb-card"><label class="sb-lab" for="r1">إيه اللي اشتغل؟</label><textarea class="sb-ta" id="r1" data-act="rv" data-k="win" style="min-height:88px">'+esc(S.review.win)+'</textarea></div>'+
     '<div class="sb-card"><label class="sb-lab" for="r2">إيه اللي وقفك؟</label><textarea class="sb-ta" id="r2" data-act="rv" data-k="stop" style="min-height:88px">'+esc(S.review.stop)+'</textarea></div>'+
     '<div class="sb-card"><label class="sb-lab" for="r3">هتعمل إيه الأسبوع الجاي؟</label><textarea class="sb-ta" id="r3" data-act="rv" data-k="next" style="min-height:88px">'+esc(S.review.next)+'</textarea></div>'+
     '<div class="sb-card"><h2>من الأول</h2><p class="muted">بيمسح المهام والمراجعة من المتصفح ده.</p>'+
       '<button class="sb-btn ghost" data-act="reset">'+(confirmReset?'تأكيد المسح':'امسح كل حاجة')+'</button></div>'+
     foot()+'</main>'+tabs('#/review');
+}
+
+/* ---------- 3D cube + entrance ---------- */
+function cubeMarkup(kind){
+  var tag = kind==='home' ? 'a' : 'span';
+  var href = function(h){ return kind==='home' ? ' href="'+h+'"' : ''; };
+  return '<div class="stage3d" data-cube><div class="cube">'+
+    '<'+tag+' class="face f1"'+href('#/today')+'>النهارده</'+tag+'>'+
+    '<'+tag+' class="face f2"'+href('#/tasks')+'>المهام</'+tag+'>'+
+    '<'+tag+' class="face f3"'+href('#/focus')+'>التركيز</'+tag+'>'+
+    '<'+tag+' class="face f4"'+href('#/review')+'>المراجعة</'+tag+'>'+
+    '<div class="face f5"></div><div class="face f6"></div>'+
+    '</div></div>';
+}
+var cubes=[], cubeRAF=0, reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wireCubes(){
+  cubes=[];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cube]'), function(stage){
+    var cube=stage.querySelector('.cube');
+    var st={el:cube,rx:-20,ry:44,drag:false,x:0,y:0,idle:0};
+    cubes.push(st); paintCube(st);
+    stage.addEventListener('pointerdown',function(e){
+      st.drag=true; st.moved=false; st.x=e.clientX; st.y=e.clientY; stage.classList.add('dragging');
+    });
+    stage.addEventListener('pointermove',function(e){
+      if(!st.drag) return;
+      st.ry += (e.clientX-st.x)*0.6; st.rx -= (e.clientY-st.y)*0.4;
+      st.rx=Math.max(-70,Math.min(70,st.rx));
+      st.x=e.clientX; st.y=e.clientY; st.idle=0; paintCube(st);
+    });
+    var end=function(){ st.drag=false; stage.classList.remove('dragging'); };
+    stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end); stage.addEventListener('pointerleave',end);
+  });
+  if(!reduceMotion && !cubeRAF) cubeRAF=requestAnimationFrame(spinCubes);
+}
+function paintCube(st){ if(st.el) st.el.style.transform='rotateX('+st.rx.toFixed(2)+'deg) rotateY('+st.ry.toFixed(2)+'deg)'; }
+function spinCubes(){
+  cubes.forEach(function(st){
+    if(!st.drag){ st.idle++; if(st.idle>40){ st.ry+=0.22; paintCube(st); } }
+  });
+  cubeRAF=requestAnimationFrame(spinCubes);
+}
+function showEntrance(){
+  var el=document.createElement('div');
+  el.className='entrance';
+  el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','بداية الموقع');
+  el.innerHTML='<button class="e-skip" data-ent="skip">تخطي</button>'+
+    '<div class="e-brand">'+BRAND+'</div>'+
+    '<h2>يومك مش محتاج خطة.<br>محتاج 3 حاجات بس.</h2>'+
+    cubeMarkup('intro')+
+    '<p class="cube-note">اسحب المكعب بإيدك</p>'+
+    '<p>سؤال واحد في الأول، وبعدها طريقة تنظيم حقيقية ليها صاحب وسنة، ومهمة واحدة تبدأ بيها دلوقتي.</p>'+
+    '<div class="e-actions"><button class="sb-btn" data-ent="go">ابدأ</button><button class="sb-btn ghost" data-ent="skip">تخطي</button></div>';
+  document.body.appendChild(el);
+  document.documentElement.style.overflow='hidden';
+  wireCubes();
+  function close(){
+    el.classList.add('gone');
+    document.documentElement.style.overflow='';
+    S.seen=true; save();
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); wireCubes(); },460);
+  }
+  el.addEventListener('click',function(e){ if(e.target.closest('[data-ent]')) close(); });
 }
 
 /* ---------- router ---------- */
@@ -409,31 +561,38 @@ function route(){
   else if(h.indexOf('/tasks')===0) app.innerHTML=tasks();
   else if(h.indexOf('/focus')===0) app.innerHTML=focus();
   else if(h.indexOf('/review')===0) app.innerHTML=review();
+  else if(h.indexOf('/today')===0) app.innerHTML=today();
   else app.innerHTML=home();
   window.scrollTo(0,0);
+  app.classList.remove('in'); void app.offsetWidth; app.classList.add('in');
+  wireCubes();
   var main=document.getElementById('main'); if(main) main.focus({preventScroll:true});
 }
 
 /* ---------- timer ---------- */
+function paintTimer(){
+  var c=document.getElementById('clock'); if(c) c.textContent=clock();
+  var s=document.getElementById('tstate');
+  if(s) s.textContent=(timer.phase==='work'?'شغل':'راحة')+' · '+(timer.running?'شغال':'واقف')+' · '+S.sessions+' دورة خلصت';
+}
 function tick(){
   timer.left--;
   if(timer.left<=0){
-    if(!timer.long){ S.sessions++; save(); timer.long=true; timer.left=5*60; toast('خلصت 25 دقيقة. 5 دقايق راحة'); }
-    else { timer.long=false; timer.left=25*60; toast('خلصت الراحة. يلا 25 تانية'); }
+    if(timer.phase==='work'){ S.sessions++; save(); timer.phase='break'; timer.left=brkSecs(); toast('خلصت الدورة. راحة '+modeBrk()+' دقايق'); }
+    else { timer.phase='work'; timer.left=workSecs(); toast('خلصت الراحة. دورة جديدة'); }
   }
-  var c=document.getElementById('clock'); if(c) c.textContent=clock();
+  paintTimer();
 }
 function startTimer(){
   if(timer.running) return;
-  timer.running=true;
-  timer.id=setInterval(tick,1000);
+  timer.running=true; timer.id=setInterval(tick,1000);
   var b=document.querySelector('[data-act="toggle"]'); if(b) b.textContent='وقّف';
-  var s=document.getElementById('tstate'); if(s) s.textContent='شغال · '+ar(S.sessions)+' دورة خلصت';
+  paintTimer();
 }
 function stopTimer(){
   timer.running=false; clearInterval(timer.id); timer.id=null;
   var b=document.querySelector('[data-act="toggle"]'); if(b) b.textContent='ابدأ';
-  var s=document.getElementById('tstate'); if(s) s.textContent='واقف · '+ar(S.sessions)+' دورة خلصت';
+  paintTimer();
 }
 
 /* ---------- events ---------- */
@@ -443,23 +602,36 @@ function find(id){ for(var i=0;i<S.tasks.length;i++) if(S.tasks[i].id===id) retu
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]'); if(!t) return;
   var act=t.getAttribute('data-act'), id=t.getAttribute('data-id');
-  if(act==='seen'){ S.seen=true; save(); route(); return; }
+  if(act==='filter'){ S.filter=t.getAttribute('data-v'); save(); route(); return; }
+  if(act==='cleardone'){ S.tasks=S.tasks.filter(function(x){return !x.done}); save(); route(); toast('مسحنا اللي خلص'); return; }
   if(act==='add'){
     var v=val('#cap').trim();
-    if(!v){ toast('اكتب المهمة الأول'); document.getElementById('cap').focus(); return; }
-    S.tasks.unshift({id:'t'+Math.random().toString(36).slice(2,8),text:v,quad:'m2',next:'',status:'wait',done:false});
+    if(!v){ toast('اكتب المهمة الأول'); var c=document.getElementById('cap'); if(c) c.focus(); return; }
+    S.tasks.unshift({id:'t'+Math.random().toString(36).slice(2,8),text:v,quad:'m2',next:'',done:false,today:false,time:''});
     save(); route(); toast('اتضافت'); return;
   }
-  if(act==='done'){ var tk=find(id); if(tk){ tk.done=!tk.done; if(tk.done) tk.status='done'; else tk.status='wait'; save(); route(); } return; }
-  if(act==='status'){
-    var t2=find(id); if(!t2) return;
-    if(t2.status==='doing'){ t2.status='wait'; }
-    else { if(wip().length>=WIP){ toast('الحد 3 مهام شغال عليها. خلّص واحدة الأول'); return; } t2.status='doing'; }
-    save(); route(); return;
+  if(act==='done'){ var tk=find(id); if(tk){ tk.done=!tk.done; if(tk.done) tk.today=false; save(); route(); } return; }
+  if(act==='today'){
+    e.preventDefault();
+    var t2=find(id);
+    if(!t2) return;
+    if(todayList().length>=WIP){ toast('الحد 3 في النهارده. خلّص واحدة أو شيلها'); return; }
+    t2.today=true; save(); route(); toast('دخلت النهارده'); return;
   }
+  if(act==='untoday'){ var t3=find(id); if(t3){ t3.today=false; if(S.current===id) S.current=''; save(); route(); } return; }
+  if(act==='run'){
+    var t4=find(id); if(!t4) return;
+    S.current=id; save(); location.hash='#/focus'; startTimer(); toast('المؤقت شغال على: '+t4.text); return;
+  }
+  if(act==='resume'){
+    var first=openTasks()[0];
+    if(!first){ toast('مفيش مهام. اكتب واحدة في المهام'); return; }
+    first.today=true; S.current=first.id; save(); location.hash='#/today'; route(); toast('مهمة واحدة في النهارده، خلاص'); return;
+  }
+  if(act==='mode'){ S.mode=t.getAttribute('data-v'); save(); stopTimer(); timer.phase='work'; timer.left=workSecs(); route(); return; }
   if(act==='del'){ S.tasks=S.tasks.filter(function(x){return x.id!==id}); save(); route(); return; }
   if(act==='toggle'){ timer.running?stopTimer():startTimer(); return; }
-  if(act==='reset-timer'){ stopTimer(); timer.left=25*60; timer.long=false; route(); return; }
+  if(act==='reset-timer'){ stopTimer(); timer.phase='work'; timer.left=workSecs(); route(); return; }
   if(act==='reset'){
     if(!confirmReset){ confirmReset=true; route(); return; }
     S=def(); save(); confirmReset=false; toast('مسحنا كل حاجة'); location.hash='#/'; route(); return;
@@ -469,16 +641,22 @@ document.addEventListener('click',function(e){
 document.addEventListener('input',function(e){
   var t=e.target; if(!t||!t.getAttribute) return;
   var act=t.getAttribute('data-act'), id=t.getAttribute('data-id');
+  if(act==='custom'){ var n=parseInt(t.value,10); if(!isNaN(n)){ S.custom=Math.max(5,Math.min(120,n)); save(); } return; }
   if(act==='next'){ var tk=find(id); if(tk){ tk.next=t.value; save(); } }
+  else if(act==='time'){ var tt=find(id); if(tt){ tt.time=t.value; save(); } }
   else if(act==='rv'){ S.review[t.getAttribute('data-k')]=t.value; save(); }
 });
 document.addEventListener('change',function(e){
   var t=e.target; if(!t||!t.getAttribute) return;
-  if(t.getAttribute('data-act')==='quad'){ var tk=find(t.getAttribute('data-id')); if(tk){ tk.quad=t.value; save(); } }
+  var act=t.getAttribute('data-act'), id=t.getAttribute('data-id');
+  if(act==='quad'){ var tk=find(id); if(tk){ tk.quad=t.value; save(); } }
+  else if(act==='pick'){ S.current=t.value; save(); }
 });
 window.addEventListener('hashchange',route);
 document.title='تنظيم — '+BRAND;
+timer.left=workSecs();
 route();
+if(!S.seen) showEntrance();
 })();
 
 </script>
