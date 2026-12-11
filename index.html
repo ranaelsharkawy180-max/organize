@@ -16,6 +16,13 @@
 <link rel="preload" href="./cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./styles.css">
+<style>
+/* 24-hour clarity: keep AM/PM visible, drop the picker icon */
+.timechip input{width:92px;direction:ltr}
+.timechip input::-webkit-datetime-edit-ampm-field{display:inline;font-size:11px;color:var(--ink-3)}
+.timechip input::-webkit-datetime-edit{padding:0}
+.timechip input::-webkit-calendar-picker-indicator{display:none}
+</style>
 </head>
 <body>
 
